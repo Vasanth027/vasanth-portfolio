@@ -1,36 +1,48 @@
 document.documentElement.classList.add('js');
-
-const nav=document.querySelector('nav');
-const menu=document.querySelector('#menu');
-if(menu&&nav){
-  menu.setAttribute('aria-expanded','false');
-  menu.addEventListener('click',()=>{
-    const open=nav.classList.toggle('open');
-    menu.setAttribute('aria-expanded',String(open));
-    menu.textContent=open?'×':'☰';
-  });
-  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-    nav.classList.remove('open');
-    menu.setAttribute('aria-expanded','false');
-    menu.textContent='☰';
-  }));
+const menu = document.querySelector('#menu');
+const nav = document.querySelector('nav');
+function toggleMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.textContent = open ? 'Close' : 'Menu';
 }
+menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+document.addEventListener('focusin', event => {
+  if (event.target !== menu && !nav.contains(event.target)) toggleMenu(false);
+});
+const links = [...nav.querySelectorAll('a')];
+const sections = links.map(link => document.querySelector(link.hash));
+function updateSection() {
+  const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  const current = bottom ? sections.at(-1) : sections.filter(s => s.getBoundingClientRect().top <= 110).pop();
+  links.forEach(link => {
+    if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', updateSection, {passive:true});
+window.addEventListener('resize', updateSection);
+updateSection();
 
-const sections=[...document.querySelectorAll('main section[id]')];
-const links=[...document.querySelectorAll('nav a')];
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting) entry.target.classList.add('show');
-}),{threshold:.08});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-
-const activeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting) links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
-}),{rootMargin:'-35% 0px -55% 0px',threshold:0});
-sections.forEach(section=>activeObserver.observe(section));
-
-// Keep the email CTA useful even when the device has no configured mail client.
-document.querySelectorAll('.email-link').forEach(link=>link.addEventListener('click',async()=>{
-  try{await navigator.clipboard?.writeText('r.vasanthkumar027@gmail.com')}catch{}
-}));
-
-requestAnimationFrame(()=>document.querySelector('.hero')?.classList.add('show'));
+let feedbackTimer;
+document.querySelector('#copy').addEventListener('click', async () => {
+  const email = document.querySelector('.email-link').href.split('?')[0].slice(7);
+  const feedback = document.querySelector('#feedback');
+  try {
+    await navigator.clipboard.writeText(email);
+    feedback.textContent = 'Email copied';
+  } catch {
+    feedback.textContent = email;
+  }
+  clearTimeout(feedbackTimer);
+  feedbackTimer = setTimeout(() => { feedback.textContent = ''; }, 5000);
+});
