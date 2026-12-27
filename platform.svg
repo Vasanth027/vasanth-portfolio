@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480" fill="none">
+<defs>
+ <linearGradient id="lid" x2="1" y2="1"><stop stop-color="#a6bcff"/><stop offset=".47" stop-color="#6357f3"/><stop offset="1" stop-color="#2e238d"/></linearGradient>
+ <linearGradient id="side"><stop stop-color="#3935a9"/><stop offset=".49" stop-color="#171661"/><stop offset=".51" stop-color="#4032c9"/><stop offset="1" stop-color="#17104d"/></linearGradient>
+ <linearGradient id="light"><stop stop-color="#5defff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#aa81ff"/></linearGradient>
+ <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse"><path d="M0 16 32 0 64 16 32 32Z" stroke="#817bff" opacity=".24"/></pattern>
+ <radialGradient id="halo"><stop stop-color="#654bff" stop-opacity=".65"/><stop offset="1" stop-color="#5432fb" stop-opacity="0"/></radialGradient>
+ <filter id="shine" x="-60%" y="-80%" width="220%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+ <g id="plate" stroke-linejoin="round">
+  <path d="M121 170v34q0 8 11 14l134 69q14 7 28 0l134-69q11-6 11-14v-34" fill="url(#side)" stroke="#817aff"/>
+  <path d="M130 160l136-69q14-7 28 0l136 69q18 10 0 20l-136 69q-14 7-28 0l-136-69q-18-10 0-20Z" fill="url(#lid)" stroke="url(#light)" stroke-width="2"/>
+  <path d="M130 180l136 69q14 7 28 0l136-69" stroke="#9afcff" stroke-width="6" filter="url(#shine)"/>
+  <path d="M142 204l48 24m10 5 9 5m10 5 9 5" stroke="#a3fcff" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#e0dfff"><circle cx="404" cy="217" r="3"/><circle cx="392" cy="223" r="3"/><circle cx="380" cy="229" r="3"/></g>
+ </g>
+ <g id="cube" stroke="#b1b2ff"><path d="M0-15 26-2V26L0 39-26 26V-2Z" fill="url(#side)"/><path d="M0-15 26-2 0 11-26-2Z" fill="url(#lid)"/><path d="M0 11V39"/></g>
+</defs>
+<ellipse cx="280" cy="250" rx="280" ry="230" fill="url(#halo)"/>
+<path d="M0 237 280 96 560 237 280 378Z" fill="url(#grid)"/>
+<g stroke="url(#light)" stroke-width="1.6"><path d="M163 250 58 196V125M398 236 504 182V96M168 296 67 350v28M404 295 491 340v46"/><path d="M200 151 131 115V54M361 150l60-32V49" stroke-dasharray="4 6"/></g>
+<use href="#plate" y="116"/><use href="#plate" y="58"/><use href="#plate"/>
+<g transform="matrix(1 .51 -1 .51 280 170)">
+<path id="cloud" d="M-36 26a19 19 0 0 1-2-38 31 31 0 0 1 60-6 22 22 0 1 1 10 44Z" stroke="white" stroke-width="6"/>
+<use href="#cloud" filter="url(#shine)"/></g>
+<use href="#cube" x="58" y="105"/><use href="#cube" x="504" y="80"/>
+<use href="#cube" x="67" y="365"/><use href="#cube" x="491" y="374"/>
+<g fill="#96edff"><circle cx="131" cy="54" r="4"/><circle cx="421" cy="49" r="4"/><circle cx="58" cy="191" r="4"/><circle cx="504" cy="159" r="4"/><circle cx="91" cy="337" r="4"/><circle cx="467" cy="328" r="4"/></g>
+</svg>
